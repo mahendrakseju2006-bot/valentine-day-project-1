@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mahendra 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',Arial;
+  background: linear-gradient(135deg,#ffe4ec,#e0f7ff,#fce1ff);
+  color:#444;
+  text-align:center;
+}
+
+/* ENTRY (START SCREEN) */
+#entry{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: linear-gradient(135deg,#ffd6e7,#dff6ff,#fce1ff);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* FLOATING EMOJI */
+.entry-emoji{
+  font-size:80px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(255,182,193,0.7));
+}
+
+@keyframes float{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-18px); }
+  100%{ transform: translateY(0); }
+}
+
+/* ENTER BUTTON */
+.enter-btn{
+  padding:15px 35px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff8fab;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 6px 20px rgba(255,143,171,0.6);
+  transition:0.3s;
+}
+
+.enter-btn:hover{
+  transform: scale(1.08);
+  background:#ff5d8f;
+}
+
+/* MAIN */
+#main{
+  display:none;
+  padding:40px;
+}
+
+/* HERO */
+.hero img{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  border:5px solid #ff8fab;
+  box-shadow:0 0 40px #ffb3c6;
+}
+
+.hero h1{
+  color:#ff5d8f;
+}
+
+/* SECTION */
+.section{
+  max-width:900px;
+  margin:auto;
+  padding:30px;
+}
+
+h2{
+  color:#ff5d8f;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.gallery img{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* BUTTONS */
+button{
+  padding:12px 25px;
+  border-radius:25px;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+  margin:8px;
+}
+
+/* YES BUTTON */
+.yes{
+  background:#ff8fab;
+  color:white;
+}
+
+/* NO BUTTON */
+.no{
+  background:#bde0fe;
+}
+
+/* LINKS */
+a{
+  color:#ff5d8f;
+  font-size:18px;
+  text-decoration:none;
+}
+
+/* FALLING HEARTS */
+@keyframes fall{
+  to{ transform: translateY(100vh); }
+}
+
+/* FOOTER */
+footer{
+  margin-top:40px;
+  padding:20px;
+  background:#ffffffaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<div id="entry">
+
+<div class="entry-emoji">💖</div>
+
+<h1 style="color:#ff5d8f;">Welcome to Mahendra’s World</h1>
+<p style="color:#666;">"Step into calm vibes💝 & real moments ✨"</p>
+
+<button class="enter-btn" onclick="enterSite()">Enter 💕</button>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="main">
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<div class="hero">
+<img src="myphoto.jpg">
+<h1>Mahendra 💗</h1>
+<p>Calm by nature 🌿 | Engineer ⚙️ | Photographer 📸</p>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+<h2>About Me</h2>
+<p>
+Hi, I'm Mahendra, a 19-year-old engineering student who loves peaceful nights,
+nature, and capturing beautiful moments through photography.
+</p>
+</div>
+
+<!-- GALLERY -->
+<div class="section">
+<h2>Captured by Mahendra 📸</h2>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+<img src="photo7.jpg">
+<img src="photo8.jpg">
+<img src="photo9.jpg">
+</div>
+</div>
+
+<!-- LOOKING FOR -->
+<div class="section">
+<h2>What I'm Looking For ❤️</h2>
+<p>
+Someone simple, understanding, and loyal who believes in real love
+and peaceful moments together.
+</p>
+</div>
+
+<!-- PROPOSAL -->
+<div class="section">
+<h2>One Question 💘</h2>
+<p>Do you like my profile? 😌</p>
+
+<button class="yes" onclick="yesClick()">YES ❤️</button>
+<button id="noBtn" class="no" onmouseover="moveNo()">NO 💔</button>
+
+<p id="result" style="font-size:22px;margin-top:20px;color:#ff5d8f;"></p>
+</div>
+
+<!-- INSTAGRAM -->
+<div class="section">
+<h2>Instagram🌷</h2>
+
+<p>
+<a href="https://www.instagram.com/mahendrak1415" target="_blank">
+Personal ID🧑‍💻 🔗
+</a>
+</p>
+
+<p>
+<a href="https://www.instagram.com/mahendrak_2005" target="_blank">
+Photography ID📷 🔗
+</a>
+</p>
+
+</div>
+
+<footer>
+Personal Profile Website — Created by Mahendra 💖
+</footer>
+
+</div>
+
+<script>
+
+function enterSite(){
+  document.getElementById("entry").style.display="none";
+  document.getElementById("main").style.display="block";
+  document.getElementById("music").play();
+}
+
+function yesClick(){
+  document.getElementById("result").innerHTML =
+  "💖 I knew it! Maybe this is the start of something beautiful 💘";
+
+  for(let i=0;i<50;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤";
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.top="-20px";
+    heart.style.fontSize=(Math.random()*30+20)+"px";
+    heart.style.color="#ff8fab";
+    heart.style.animation="fall 4s linear forwards";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+</script>
+
+</body>
+</html>
